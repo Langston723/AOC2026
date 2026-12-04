@@ -1,33 +1,30 @@
 local input = require("lib.input")
-local lines = input.lines("04day/example.txt")
+local lines = input.lines("04day/real.txt")
 
-local function prefix_pattern(head, tail)
-   local p = ""
-   for i = #tail, 1, -1 do
-      p = "(" .. tail:sub(i, i) .. p .. ")"
-   end
-   return head .. p
-end
-
-local function is_valid(pattern, barcode)
-   -- first letter req, rest opt
-   local head, tail = pattern:sub(1, 1), pattern:sub(2)
-   print(head, tail)
-   pattern = prefix_pattern(head, tail)
-
-   local start = 1
-   while start < #barcode do
-      local i, j, val = barcode:find(pattern, start)
-      print(i, j, val)
-      if i ~= start then
-         return false
+local function is_valid(barcode, n)
+   for i = 1, n do
+      local curr
+      for j = i, #barcode, n do
+         local char = barcode:sub(j, j)
+         if char ~= "?" then
+            if curr ~= nil and char ~= curr then
+               return false
+            end
+            curr = char
+         end
       end
-      start = j + 1
    end
    return true
 end
 
-local id = "rgbrgbrgbr"
-local pat = "rgb"
+local count = 0
+for _, barcode in ipairs(lines) do
+   for n = 1, #barcode do
+      if is_valid(barcode, n) then
+         count = count + n
+         break
+      end
+   end
+end
 
-print(is_valid(pat, id))
+print("Part 1 = " .. count)
