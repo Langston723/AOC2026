@@ -28,3 +28,13 @@ for _, barcode in ipairs(lines) do
 end
 
 print("Part 1 = " .. count)
+
+local bcous = table.concat(lines) -- barcode of unusual size
+for n = 1, #bcous do
+   if is_valid(bcous, n) then
+      count = n
+      break
+   end
+end
+
+print("Part 2 = " .. count)
