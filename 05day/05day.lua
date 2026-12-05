@@ -30,7 +30,7 @@ for k in pairs(buttons) do
    keys[#keys + 1] = k
 end
 
-local seen = {} -- level, val
+local seen = {}
 for perm in permutations_with_repetition(keys, 3) do
    local val = 0
    for _, k in ipairs(perm) do
