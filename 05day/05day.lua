@@ -1,41 +1,47 @@
-local input = require("lib.input")
+local function perm_rep_gen(pool, length, current)
+   current = current or {}
 
-local ops = {
-   oct = function(n)
-      return tonumber(string.format("%o", n))
-   end,
+   if #current == length then
+      local copy = { table.unpack(current) }
+      coroutine.yield(copy)
+      return
+   end
 
-   bksp = function(n)
-      return n > 10 and n // 10 or 0
-   end,
-
-   ["->"] = function(a, b, n)
-      local s = tostring(n)
-      return tonumber(s:gsub("a", "b"), 10)
-   end,
-
-   ["/"] = function(a, n)
-      return n // a
-   end,
-
-   ["*"] = function(a, n)
-      return a * n
-   end,
-
-   [""] = function(a, n)
-      local s2, s1 = tostring(a), tostring(n)
-      return tonumber(s1 == "0" and s2 or s1 .. s2)
-   end,
-}
-
-local line = input.read("05day/example.txt")
-local buttons = {}
-for button in string.gmatch(line, "%[(.-)%]") do
-   buttons[#buttons + 1] = button
+   for i = 1, #pool do
+      table.insert(current, pool[i])
+      perm_rep_gen(pool, length, current)
+      table.remove(current) -- backtrack
+   end
 end
 
-local val = 0
-val = ops[""](9, val)
-val = ops["oct"](val)
-val = ops["bksp"](val)
-print(val)
+function permutations_with_repetition(pool, length)
+   return coroutine.wrap(function()
+      perm_rep_gen(pool, length)
+   end)
+end
+
+-- Part 1
+
+local buttons = require("05day/real_ops")
+
+-- collect keys
+local keys = {}
+for k in pairs(buttons) do
+   keys[#keys + 1] = k
+end
+
+local seen = {} -- level, val
+for perm in permutations_with_repetition(keys, 3) do
+   local val = 0
+   for _, k in ipairs(perm) do
+      val = buttons[k](val)
+   end
+   seen[val] = true
+end
+
+local sum = 0
+for k in pairs(seen) do
+   sum = sum + tonumber(k)
+end
+
+print("Part 1 = " .. sum)
