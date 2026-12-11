@@ -1,6 +1,6 @@
 local input = require("lib.input")
 local tools = require("lib.matrix")
-local lines = input.lines("09day/real.txt")
+local lines = input.lines("09day/example.txt")
 
 -- pipes and their cost
 local pipes = {
@@ -150,4 +150,4 @@ for r, c, val in tools.each(grid) do
 end
 
 print("This board would take " .. print_time .. " to print!")
--- tools.print_grid(grid, "")
+tools.print_grid(grid, "")
