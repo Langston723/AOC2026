@@ -35,7 +35,7 @@ local function neighbors(r, c, rows, cols, dirs)
    local result = {}
    for _, d in ipairs(dirs) do
       local nr, nc = r + d[1], c + d[2]
-      if inBounds(nr, nc, rows, cols) then
+      if is_inbounds(nr, nc, rows, cols) then
          result[#result + 1] = { nr, nc }
       end
    end
